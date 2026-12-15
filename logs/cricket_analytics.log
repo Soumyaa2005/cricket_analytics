@@ -1,0 +1,87 @@
+2026-12-15 13:15:13,739 | INFO | Cricket Analytics application started
+2026-12-15 13:15:13,739 | INFO | Metrics query executed
+2026-12-15 13:15:13,739 | WARNING | This is a sample warning
+2026-12-15 13:15:13,739 | ERROR | This is a sample error
+2026-12-15 13:15:55,215 | INFO | Cricket Analytics application started
+2026-12-15 13:15:55,215 | INFO | Metrics query executed
+2026-12-15 13:15:55,215 | WARNING | This is a sample warning
+2026-12-15 13:15:55,215 | ERROR | This is a sample error
+2026-12-15 13:17:47,691 | INFO | Method: GET | Endpoint: /docs | Status: 200 | Execution time: 0.0003 seconds
+2026-12-15 13:17:48,645 | INFO | Method: GET | Endpoint: /openapi.json | Status: 200 | Execution time: 0.0065 seconds
+2026-12-15 13:18:01,852 | INFO | Method: GET | Endpoint: /metrics | Status: 200 | Execution time: 3.2944 seconds
+2026-12-15 13:25:53,679 | INFO | SQL Query: Overall Summary | Match Type: ALL | Execution Time: 2.3046 seconds
+2026-12-15 13:25:54,119 | INFO | SQL Query: Top 5 Batters | Match Type: ALL | Execution Time: 0.4395 seconds
+2026-12-15 13:25:54,580 | INFO | SQL Query: Top 5 Bowlers | Match Type: ALL | Execution Time: 0.4606 seconds
+2026-12-15 13:25:54,581 | INFO | Total SQL Execution Time: 3.2169 seconds
+2026-12-15 13:25:54,582 | INFO | Method: GET | Endpoint: /metrics | Status: 200 | Execution time: 3.2208 seconds
+2026-12-15 13:26:23,014 | INFO | SQL Query: Overall Summary | Match Type: ODI | Execution Time: 0.8759 seconds
+2026-12-15 13:26:24,210 | INFO | SQL Query: Top 5 Batters | Match Type: ODI | Execution Time: 1.1962 seconds
+2026-12-15 13:26:25,269 | INFO | SQL Query: Top 5 Bowlers | Match Type: ODI | Execution Time: 1.0588 seconds
+2026-12-15 13:26:25,271 | INFO | Total SQL Execution Time: 3.1330 seconds
+2026-12-15 13:26:25,272 | INFO | Method: GET | Endpoint: /metrics | Status: 200 | Execution time: 3.1349 seconds
+2026-12-15 13:26:36,847 | INFO | SQL Query: Overall Summary | Match Type: IPL | Execution Time: 0.5607 seconds
+2026-12-15 13:26:37,451 | INFO | SQL Query: Top 5 Batters | Match Type: IPL | Execution Time: 0.6027 seconds
+2026-12-15 13:26:38,072 | INFO | SQL Query: Top 5 Bowlers | Match Type: IPL | Execution Time: 0.6208 seconds
+2026-12-15 13:26:38,073 | INFO | Total SQL Execution Time: 1.7865 seconds
+2026-12-15 13:26:38,074 | INFO | Method: GET | Endpoint: /metrics | Status: 200 | Execution time: 1.7877 seconds
+2026-12-15 13:34:39,216 | INFO | Method: GET | Endpoint: /analytics/runs-by-season | Status: 200 | Execution time: 0.7734 seconds
+2026-12-15 13:34:39,259 | INFO | Method: GET | Endpoint: /favicon.ico | Status: 404 | Execution time: 0.0023 seconds
+2026-12-15 13:34:51,454 | INFO | Method: GET | Endpoint: /analytics/runs-by-season | Status: 200 | Execution time: 0.6046 seconds
+2026-12-15 13:41:05,996 | INFO | Method: GET | Endpoint: /preview_tables | Status: 200 | Execution time: 0.0296 seconds
+2026-12-15 13:41:06,006 | INFO | Method: GET | Endpoint: /preview_tables | Status: 200 | Execution time: 0.0090 seconds
+2026-12-15 13:41:06,466 | INFO | Method: GET | Endpoint: /analytics/runs-by-season | Status: 200 | Execution time: 0.4995 seconds
+2026-12-15 13:41:07,196 | INFO | Method: GET | Endpoint: /analytics/runs-by-season | Status: 200 | Execution time: 0.7283 seconds
+2026-12-15 13:41:09,180 | INFO | SQL Query: Overall Summary | Match Type: ALL | Execution Time: 3.1946 seconds
+2026-12-15 13:41:09,609 | INFO | SQL Query: Top 5 Batters | Match Type: ALL | Execution Time: 0.4288 seconds
+2026-12-15 13:41:10,072 | INFO | SQL Query: Top 5 Bowlers | Match Type: ALL | Execution Time: 0.4624 seconds
+2026-12-15 13:41:10,073 | INFO | Total SQL Execution Time: 4.0988 seconds
+2026-12-15 13:41:10,073 | INFO | Method: GET | Endpoint: /metrics | Status: 200 | Execution time: 4.1060 seconds
+2026-12-15 13:41:12,132 | INFO | SQL Query: Overall Summary | Match Type: ALL | Execution Time: 2.0572 seconds
+2026-12-15 13:41:12,549 | INFO | SQL Query: Top 5 Batters | Match Type: ALL | Execution Time: 0.4160 seconds
+2026-12-15 13:41:12,985 | INFO | SQL Query: Top 5 Bowlers | Match Type: ALL | Execution Time: 0.4357 seconds
+2026-12-15 13:41:12,985 | INFO | Total SQL Execution Time: 2.9103 seconds
+2026-12-15 13:41:12,986 | INFO | Method: GET | Endpoint: /metrics | Status: 200 | Execution time: 2.9115 seconds
+2026-12-15 13:41:19,132 | INFO | SQL Query: Overall Summary | Match Type: ODI | Execution Time: 1.0876 seconds
+2026-12-15 13:41:19,312 | INFO | Method: GET | Endpoint: /analytics/runs-by-season | Status: 200 | Execution time: 1.2755 seconds
+2026-12-15 13:41:20,255 | INFO | SQL Query: Top 5 Batters | Match Type: ODI | Execution Time: 1.1233 seconds
+2026-12-15 13:41:21,352 | INFO | SQL Query: Top 5 Bowlers | Match Type: ODI | Execution Time: 1.0969 seconds
+2026-12-15 13:41:21,354 | INFO | Total SQL Execution Time: 3.3099 seconds
+2026-12-15 13:41:21,354 | INFO | Method: GET | Endpoint: /metrics | Status: 200 | Execution time: 3.3108 seconds
+2026-12-15 13:41:26,993 | INFO | SQL Query: Overall Summary | Match Type: TEST | Execution Time: 1.0981 seconds
+2026-12-15 13:41:27,150 | INFO | Method: GET | Endpoint: /analytics/runs-by-season | Status: 200 | Execution time: 1.2601 seconds
+2026-12-15 13:41:28,086 | INFO | SQL Query: Top 5 Batters | Match Type: TEST | Execution Time: 1.0924 seconds
+2026-12-15 13:41:29,069 | INFO | SQL Query: Top 5 Bowlers | Match Type: TEST | Execution Time: 0.9826 seconds
+2026-12-15 13:41:29,075 | INFO | Total SQL Execution Time: 3.1796 seconds
+2026-12-15 13:41:29,076 | INFO | Method: GET | Endpoint: /metrics | Status: 200 | Execution time: 3.1812 seconds
+2026-12-15 13:41:33,109 | INFO | Method: GET | Endpoint: /analytics/runs-by-season | Status: 200 | Execution time: 0.7744 seconds
+2026-12-15 13:41:33,131 | INFO | SQL Query: Overall Summary | Match Type: IPL | Execution Time: 0.7962 seconds
+2026-12-15 13:41:33,780 | INFO | SQL Query: Top 5 Batters | Match Type: IPL | Execution Time: 0.6492 seconds
+2026-12-15 13:41:34,403 | INFO | SQL Query: Top 5 Bowlers | Match Type: IPL | Execution Time: 0.6226 seconds
+2026-12-15 13:41:34,404 | INFO | Total SQL Execution Time: 2.0698 seconds
+2026-12-15 13:41:34,405 | INFO | Method: GET | Endpoint: /metrics | Status: 200 | Execution time: 2.0721 seconds
+2026-12-15 13:43:48,734 | INFO | Method: GET | Endpoint: /analytics/top-batters | Status: 200 | Execution time: 0.4596 seconds
+2026-12-15 13:44:57,068 | INFO | Method: GET | Endpoint: /analytics/top-batters | Status: 200 | Execution time: 0.6294 seconds
+2026-12-15 13:44:57,710 | INFO | Method: GET | Endpoint: /analytics/top-batters | Status: 200 | Execution time: 0.6404 seconds
+2026-12-15 13:45:12,126 | INFO | Method: GET | Endpoint: /analytics/runs-by-season | Status: 200 | Execution time: 0.6193 seconds
+2026-12-15 13:45:12,167 | INFO | Method: GET | Endpoint: /analytics/top-batters | Status: 200 | Execution time: 0.6614 seconds
+2026-12-15 13:45:13,850 | INFO | SQL Query: Overall Summary | Match Type: ALL | Execution Time: 2.3338 seconds
+2026-12-15 13:45:14,273 | INFO | SQL Query: Top 5 Batters | Match Type: ALL | Execution Time: 0.4131 seconds
+2026-12-15 13:45:14,715 | INFO | SQL Query: Top 5 Bowlers | Match Type: ALL | Execution Time: 0.4424 seconds
+2026-12-15 13:45:14,716 | INFO | Total SQL Execution Time: 3.2062 seconds
+2026-12-15 13:45:14,717 | INFO | Method: GET | Endpoint: /metrics | Status: 200 | Execution time: 3.2091 seconds
+2026-12-15 13:45:47,544 | INFO | Method: GET | Endpoint: /analytics/runs-by-season | Status: 200 | Execution time: 0.9010 seconds
+2026-12-15 13:45:47,601 | INFO | Method: GET | Endpoint: /analytics/top-batters | Status: 200 | Execution time: 0.9571 seconds
+2026-12-15 13:45:47,604 | INFO | SQL Query: Overall Summary | Match Type: IPL | Execution Time: 0.9587 seconds
+2026-12-15 13:45:48,278 | INFO | SQL Query: Top 5 Batters | Match Type: IPL | Execution Time: 0.6745 seconds
+2026-12-15 13:45:48,932 | INFO | SQL Query: Top 5 Bowlers | Match Type: IPL | Execution Time: 0.6527 seconds
+2026-12-15 13:45:48,933 | INFO | Total SQL Execution Time: 2.2879 seconds
+2026-12-15 13:45:48,934 | INFO | Method: GET | Endpoint: /metrics | Status: 200 | Execution time: 2.2897 seconds
+2026-12-15 13:47:00,969 | INFO | Method: GET | Endpoint: /analytics/top-bowlers | Status: 200 | Execution time: 0.3254 seconds
+2026-12-15 13:47:48,699 | INFO | Method: GET | Endpoint: /analytics/top-bowlers | Status: 200 | Execution time: 0.3100 seconds
+2026-12-15 13:47:49,003 | INFO | Method: GET | Endpoint: /analytics/top-bowlers | Status: 200 | Execution time: 0.3000 seconds
+2026-12-15 13:50:56,719 | INFO | Method: GET | Endpoint: /analytics/top-bowlers | Status: 200 | Execution time: 1.3252 seconds
+2026-12-15 13:50:56,833 | INFO | Method: GET | Endpoint: /analytics/runs-by-season | Status: 200 | Execution time: 1.4421 seconds
+2026-12-15 13:50:56,921 | INFO | Method: GET | Endpoint: /analytics/top-batters | Status: 200 | Execution time: 1.5270 seconds
+2026-12-15 13:50:57,383 | INFO | Method: GET | Endpoint: /analytics/top-bowlers | Status: 200 | Execution time: 0.6606 seconds
+2026-12-15 13:50:57,822 | INFO | Method: GET | Endpoint: /analytics/runs-by-season | Status: 200 | Execution time: 0.9869 seconds
+2026-12-15 13:50:57,933 | INFO | Method: GET | Endpoint: /analytics/top-batters | Status: 200 | Execution time: 1.0107 seconds
