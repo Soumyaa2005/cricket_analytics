@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dataset
+*.csv
+
+# Environment
+.env
+
+# React
+node_modules/
+build/
+
+# macOS
+.DS_Store
