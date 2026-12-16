@@ -278,3 +278,189 @@ def top_bowlers(match_type: str = "ALL"):
         ]
     }
 
+@router.get("/analytics/hattricks")
+def hattrick_players(match_type: str = "ALL"):
+
+    filter_condition = ""
+    params = {}
+
+    if match_type.upper() != "ALL":
+        filter_condition = """
+            AND UPPER(TRIM(match_type)) = :match_type
+        """
+        params["match_type"] = match_type.upper()
+
+    query = text(f"""
+        WITH legal_deliveries AS (
+            SELECT
+                match_id,
+                innings,
+                season,
+                over_no,
+                delivery_in_over,
+                bowler,
+
+                CASE
+                    WHEN LOWER(TRIM(wicket_type)) IN (
+                        'bowled',
+                        'caught',
+                        'lbw',
+                        'stumped',
+                        'caught and bowled',
+                        'hit wicket'
+                    )
+                    THEN 1
+                    ELSE 0
+                END AS wicket_flag
+
+            FROM cleaned_deliveries
+
+            WHERE COALESCE(wides, 0) = 0
+              AND COALESCE(noballs, 0) = 0
+              AND bowler IS NOT NULL
+
+              {filter_condition}
+        ),
+
+        numbered_deliveries AS (
+            SELECT
+                *,
+
+                ROW_NUMBER() OVER (
+                    PARTITION BY match_id, innings, bowler
+                    ORDER BY over_no, delivery_in_over
+                ) AS ball_number
+
+            FROM legal_deliveries
+        ),
+
+        wicket_sequence AS (
+            SELECT
+                *,
+
+                LAG(wicket_flag, 1) OVER (
+                    PARTITION BY match_id, innings, bowler
+                    ORDER BY ball_number
+                ) AS previous_wicket,
+
+                LAG(wicket_flag, 2) OVER (
+                    PARTITION BY match_id, innings, bowler
+                    ORDER BY ball_number
+                ) AS second_previous_wicket
+
+            FROM numbered_deliveries
+        )
+
+        SELECT
+            bowler,
+            match_id,
+            innings,
+            season,
+            over_no,
+            delivery_in_over
+
+        FROM wicket_sequence
+
+        WHERE wicket_flag = 1
+          AND previous_wicket = 1
+          AND second_previous_wicket = 1
+
+        ORDER BY season, bowler 
+        LIMIT 10
+    """)
+
+    with engine.connect() as conn:
+        result = conn.execute(
+            query, params
+        ).mappings().all()
+
+    return {
+        "data": [
+            {
+                "player": row["bowler"],
+                "match_id": row["match_id"],
+                "innings": row["innings"],
+                "season": str(row["season"]),
+                "over": row["over_no"],
+                "delivery": row["delivery_in_over"]
+            }
+            for row in result
+        ]
+    }
+
+@router.get("/analytics/batsman-best-over")
+def batsman_best_over(match_type: str = "ALL"):
+
+    filter_condition = ""
+    params = {}
+
+    if match_type.upper() != "ALL":
+        filter_condition = """
+            AND UPPER(TRIM(match_type)) = :match_type
+        """
+        params["match_type"] = match_type.upper()
+
+    query = text(f"""
+        WITH over_runs AS (
+
+            SELECT
+                striker AS player,
+                over_no,
+
+                SUM(
+                    COALESCE(runs_off_bat, 0)
+                ) AS total_runs
+
+            FROM cleaned_deliveries
+
+            WHERE striker IS NOT NULL
+
+            {filter_condition}
+
+            GROUP BY striker, over_no
+        ),
+
+        ranked_overs AS (
+
+            SELECT
+                player,
+                over_no,
+                total_runs,
+
+                DENSE_RANK() OVER (
+                    PARTITION BY player
+                    ORDER BY total_runs DESC
+                ) AS ranking
+
+            FROM over_runs
+        )
+
+        SELECT
+            player,
+            over_no,
+            total_runs
+
+        FROM ranked_overs
+
+        WHERE ranking = 1
+
+        ORDER BY total_runs DESC
+        LIMIT 10
+        
+    """)
+
+    with engine.connect() as conn:
+        result = conn.execute(
+            query, params
+        ).mappings().all()
+
+    return {
+        "data": [
+            {
+                "player": row["player"],
+                "over": row["over_no"],
+                "runs": int(row["total_runs"] or 0)
+            }
+            for row in result
+        ]
+    }

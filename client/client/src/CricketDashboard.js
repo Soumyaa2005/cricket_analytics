@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import RunsBySeason from "./RunsBySeason";
 import TopBatters from "./TopBatters";
 import TopBowlers from "./TopBowlers";
+import SpecialAnalytics from "./SpecialAnalytics";
 
 function CricketDashboard() {
   const [type, setType] = useState("ALL");
@@ -64,6 +65,8 @@ function CricketDashboard() {
       <TopBatters matchType={type} />
 
       <TopBowlers matchType={type} />
+
+      <SpecialAnalytics matchType={type} />
 
     </div>
   );
