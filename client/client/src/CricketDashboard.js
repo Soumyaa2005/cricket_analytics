@@ -67,6 +67,7 @@ function CricketDashboard() {
       <TopBowlers matchType={type} />
 
       <SpecialAnalytics matchType={type} />
+      
 
     </div>
   );

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import HattrickByMatch from "./HattrickByMatch";
 
 function SpecialAnalytics({ matchType }) {
 
@@ -95,6 +96,8 @@ function SpecialAnalytics({ matchType }) {
 
       )}
 
+      <HattrickByMatch />
+
       <h2 style={{ marginTop: "40px" }}>
         Batsmen - Highest Scoring Over
       </h2>
@@ -110,6 +113,8 @@ function SpecialAnalytics({ matchType }) {
           <thead>
             <tr>
               <th>Batsman</th>
+              <th>Match ID</th>
+              <th>Innings</th>
               <th>Over</th>
               <th>Runs Scored</th>
             </tr>
@@ -121,6 +126,8 @@ function SpecialAnalytics({ matchType }) {
 
               <tr key={index}>
                 <td>{item.player}</td>
+                <td>{item.match_id}</td>
+                <td>{item.innings}</td>
                 <td>{item.over}</td>
                 <td>{item.runs}</td>
               </tr>
