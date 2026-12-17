@@ -290,50 +290,76 @@ def match_type_filter(match_type: str):
     return join, condition, {"match_type": match_type.upper()}
 
 
-@router.get("/analytics/hattricks/{match_id}")
-def hattricks_by_match(match_id: int):
-    query = text("""
+@router.get("/analytics/hattricks")
+def hattricks(match_type: str = "ALL"):
+
+    join, condition, params = match_type_filter(match_type)
+
+    query = text(f"""
         WITH deliveries AS (
             SELECT
-                match_id,
-                innings,
-                season,
-                over_no,
-                delivery_in_over,
-                bowler,
+                d.match_id,
+                d.innings,
+                d.season,
+                d.over_no,
+                d.delivery_in_over,
+                d.bowler,
+
                 CASE
-                    WHEN LOWER(TRIM(wicket_type)) IN (
-                        'bowled', 'caught', 'lbw', 'stumped',
-                        'caught and bowled', 'hit wicket'
+                    WHEN LOWER(TRIM(d.wicket_type)) IN (
+                        'bowled',
+                        'caught',
+                        'lbw',
+                        'stumped',
+                        'caught and bowled',
+                        'hit wicket'
                     )
                     THEN 1
                     ELSE 0
                 END AS wicket_flag
-            FROM cleaned_deliveries
-            WHERE match_id = :match_id
-              AND bowler IS NOT NULL
+
+            FROM cleaned_deliveries d
+            {join}
+            WHERE d.bowler IS NOT NULL
+            {condition}
         ),
+
         wicket_sequence AS (
             SELECT
                 *,
+
                 LAG(wicket_flag, 1) OVER w AS previous_wicket,
                 LAG(wicket_flag, 2) OVER w AS second_previous_wicket
+
             FROM deliveries
+
             WINDOW w AS (
-                PARTITION BY match_id, bowler
-                ORDER BY innings, over_no, delivery_in_over
+                PARTITION BY match_id, innings, bowler
+                ORDER BY over_no, delivery_in_over
             )
         )
-        SELECT bowler, match_id, innings, season, over_no, delivery_in_over
+
+        SELECT
+            bowler,
+            match_id,
+            innings,
+            season,
+            over_no,
+            delivery_in_over
+
         FROM wicket_sequence
+
         WHERE wicket_flag = 1
           AND previous_wicket = 1
           AND second_previous_wicket = 1
-        ORDER BY innings, over_no, delivery_in_over
+
+        ORDER BY season, innings, over_no, delivery_in_over
+
+        limit 10
     """)
 
     with engine.connect() as conn:
-        result = conn.execute(query, {"match_id": match_id}).mappings().all()
+        result = conn.execute(query, params).mappings().all()
 
     return {
         "data": [
@@ -348,6 +374,7 @@ def hattricks_by_match(match_id: int):
             for row in result
         ]
     }
+
 @router.get("/analytics/batsman-best-over")
 def batsman_best_over(match_type: str = "ALL"):
     join, condition, params = match_type_filter(match_type)
@@ -391,6 +418,98 @@ def batsman_best_over(match_type: str = "ALL"):
                 "innings": row["innings"],
                 "over": row["over_no"],
                 "runs": int(row["total_runs"] or 0)
+            }
+            for row in result
+        ]
+    }
+
+# HATTRICKS BY MATCH ID
+
+@router.get("/analytics/hattricks/{match_id}")
+def hattricks_by_match(match_id: int):
+
+    query = text("""
+        WITH deliveries AS (
+
+            SELECT
+                match_id,
+                innings,
+                season,
+                over_no,
+                delivery_in_over,
+                bowler,
+
+                CASE
+                    WHEN LOWER(TRIM(wicket_type)) IN (
+                        'bowled',
+                        'caught',
+                        'lbw',
+                        'stumped',
+                        'caught and bowled',
+                        'hit wicket'
+                    )
+                    THEN 1
+                    ELSE 0
+                END AS wicket_flag
+
+            FROM cleaned_deliveries
+
+            WHERE match_id = :match_id
+              AND bowler IS NOT NULL
+        ),
+
+        wicket_sequence AS (
+
+            SELECT
+                *,
+
+                LAG(wicket_flag, 1) OVER w
+                    AS previous_wicket,
+
+                LAG(wicket_flag, 2) OVER w
+                    AS second_previous_wicket
+
+            FROM deliveries
+
+            WINDOW w AS (
+                PARTITION BY match_id, innings, bowler
+                ORDER BY over_no, delivery_in_over
+            )
+        )
+
+        SELECT
+            bowler,
+            match_id,
+            innings,
+            season,
+            over_no,
+            delivery_in_over
+
+        FROM wicket_sequence
+
+        WHERE wicket_flag = 1
+          AND previous_wicket = 1
+          AND second_previous_wicket = 1
+
+        ORDER BY innings, over_no, delivery_in_over
+    """)
+
+    with engine.connect() as conn:
+
+        result = conn.execute(
+            query,
+            {"match_id": match_id}
+        ).mappings().all()
+
+    return {
+        "data": [
+            {
+                "player": row["bowler"],
+                "match_id": row["match_id"],
+                "season": str(row["season"]),
+                "innings": row["innings"],
+                "over": row["over_no"],
+                "delivery": row["delivery_in_over"]
             }
             for row in result
         ]
